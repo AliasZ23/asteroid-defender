@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asteroid Defender - Space Arcade Shooter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Game Canvas -->
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        
+        <!-- Start Screen -->
+        <div id="startScreen" class="screen">
+            <div class="screen-content">
+                <h1 class="game-title">ASTEROID DEFENDER</h1>
+                <p class="game-subtitle">Defend Earth from the asteroid storm!</p>
+                <div class="instructions">
+                    <h3>CONTROLS</h3>
+                    <div class="control-grid">
+                        <div class="control-item">
+                            <span class="key">ARROW KEYS</span> or <span class="key">WASD</span>
+                            <span class="action">Move Ship</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">SPACEBAR</span>
+                            <span class="action">Shoot</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">P</span>
+                            <span class="action">Pause</span>
+                        </div>
+                    </div>
+                    <p class="tip">Collect power-ups for special abilities!</p>
+                </div>
+                <button class="btn btn--primary btn--lg start-button" onclick="startGame()">
+                    START GAME
+                </button>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameOverScreen" class="screen hidden">
+            <div class="screen-content">
+                <h2 class="game-over-title">GAME OVER</h2>
+                <div class="final-stats">
+                    <div class="stat">
+                        <span class="stat-label">FINAL SCORE</span>
+                        <span class="stat-value" id="finalScore">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">HIGH SCORE</span>
+                        <span class="stat-value" id="highScore">0</span>
+                    </div>
+                </div>
+                <div class="game-over-buttons">
+                    <button class="btn btn--primary btn--lg" onclick="restartGame()">
+                        PLAY AGAIN
+                    </button>
+                    <button class="btn btn--outline" onclick="showStartScreen()">
+                        MAIN MENU
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause Screen -->
+        <div id="pauseScreen" class="screen hidden">
+            <div class="screen-content">
+                <h2 class="pause-title">PAUSED</h2>
+                <p class="pause-message">Press P to resume</p>
+                <button class="btn btn--secondary" onclick="resumeGame()">
+                    RESUME
+                </button>
+            </div>
+        </div>
+
+        <!-- HUD -->
+        <div id="gameHUD" class="hud hidden">
+            <div class="hud-left">
+                <div class="hud-item">
+                    <span class="hud-label">SCORE</span>
+                    <span class="hud-value" id="scoreDisplay">0</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">LIVES</span>
+                    <span class="hud-value" id="livesDisplay">3</span>
+                </div>
+            </div>
+            <div class="hud-right">
+                <div class="hud-item">
+                    <span class="hud-label">LEVEL</span>
+                    <span class="hud-value" id="levelDisplay">1</span>
+                </div>
+                <div class="power-up-indicator hidden" id="powerUpIndicator">
+                    <span class="power-up-text" id="powerUpText"></span>
+                    <div class="power-up-timer" id="powerUpTimer"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
